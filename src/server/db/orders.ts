@@ -25,7 +25,7 @@ export const getOrders = cache(
     });
   },
   ["orders"],
-  { revalidate: 3600 }
+  { revalidate: 3600 },
 );
 
 // getOrder
@@ -47,6 +47,6 @@ export const getOrder = cache(
     });
     return order;
   },
-  [`order-${crypto.randomUUID()}`],
-  { revalidate: 3600 }
+  ["get-order"],
+  { revalidate: 3600 },
 );

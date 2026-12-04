@@ -12,11 +12,17 @@ type Props = {
 const CartListIcon = ({ onSetOpen, cartitems }: Props) => {
   return (
     <div
+      id="mini-cart"
+      role="dialog"
+      aria-label="Shopping cart preview"
       className="h-[400px] w-[350px] bg-gray-100 z-10 rounded-md border shadow-sm absolute mx-10 -right-8 sm:right-20 
       md:right-12
     lg:right-24 top-20 p-5 overflow-auto"
     >
+      <h2 className="sr-only">Shopping cart preview</h2>
+
       <button
+        type="button"
         onClick={() => onSetOpen(false)}
         className="absolute end-4 top-4 text-gray-600 hover:scale-110 hover:text-red-600 hover:rotate-180 transition-all duration-300"
       >
@@ -24,7 +30,7 @@ const CartListIcon = ({ onSetOpen, cartitems }: Props) => {
         <X className="size-5" aria-hidden="true" />
       </button>
 
-      <div className="mt-4 space-y-6">
+      <div className="mt-7 space-y-6">
         <ul className="space-y-4">
           {cartitems?.map((item) => {
             return (
@@ -33,7 +39,7 @@ const CartListIcon = ({ onSetOpen, cartitems }: Props) => {
                   src={item.product.image}
                   width={300}
                   height={300}
-                  alt="img-item-cart"
+                  alt={item.product.name}
                   className="size-16 rounded-sm object-cover"
                 />
 
@@ -68,8 +74,8 @@ const CartListIcon = ({ onSetOpen, cartitems }: Props) => {
                         <dd className="inline">
                           {formatCurrency(
                             Number(
-                              (item.product.price * item.quantity).toFixed(2)
-                            )
+                              (item.product.price * item.quantity).toFixed(2),
+                            ),
                           )}
                         </dd>
                       </div>
@@ -90,12 +96,12 @@ const CartListIcon = ({ onSetOpen, cartitems }: Props) => {
             View my cart ( {cartitems.length} )
           </Link>
 
-          <a
-            href="#"
-            className="inline-block text-sm text-gray-500 underline underline-offset-4 transition hover:text-gray-600"
+          <Link
+            href="/categories"
+            className="inline-block text-sm text-gray-700 underline underline-offset-4 transition hover:text-gray-900"
           >
             Continue shopping
-          </a>
+          </Link>
         </div>
       </div>
     </div>

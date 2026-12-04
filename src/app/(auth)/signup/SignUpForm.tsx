@@ -18,7 +18,7 @@ import { BackButton } from "@/components/BackButton";
 const SignUpForm = () => {
   const router = useRouter();
   const { toast } = useToast();
-   const [isPending, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
   // Initialize react-hook-form
   const defaultValues: TRegisterType = {
@@ -34,27 +34,27 @@ const SignUpForm = () => {
     defaultValues,
   });
 
-  const submitForm =  (data: TRegisterType) => {
-    startTransition(async()=>{
+  const submitForm = (data: TRegisterType) => {
+    startTransition(async () => {
       try {
-      const res = await SignUpAction(data);
-      if (res.status && res.message) {
-        if (res.status === 201) {
-          toast({
-            title: "Success! 🎉",
-            description: res.message,
-            className: "bg-green-500 text-white",
-          });
+        const res = await SignUpAction(data);
+        if (res.status && res.message) {
+          if (res.status === 201) {
+            toast({
+              title: "Success! 🎉",
+              description: res.message,
+              className: "bg-green-500 text-white",
+            });
 
-          router.replace(Pages.LOGIN);
-        } else {
-          toast({
-            variant: "destructive",
-            title: "Error",
-            description: res.message,
-          });
+            router.replace(Pages.LOGIN);
+          } else {
+            toast({
+              variant: "destructive",
+              title: "Error",
+              description: res.message,
+            });
+          }
         }
-      }
       } catch (error) {
         toast({
           variant: "destructive",
@@ -62,8 +62,8 @@ const SignUpForm = () => {
           description:
             error instanceof Error ? error.message : "Something went wrong",
         });
-      } 
-    })
+      }
+    });
   };
 
   return (
@@ -71,11 +71,17 @@ const SignUpForm = () => {
       <BackButton
         title="Go Back"
         variant="default"
-        className="rounded-full max-sm:mb-4 mb-8"
+        className="rounded-full max-sm:mb-4 mb-3"
       />
-      <div className="w-full max-w-md space-y-5 px-6 py-5 rounded-md bg-white lg:bg-transparent text-gray-900 lg:text-accent lg:border shadow-lg">
+      <div className="w-full max-w-md space-y-3 px-6 py-3 rounded-md bg-white lg:bg-transparent text-gray-900 lg:text-accent lg:border shadow-lg">
+        <div className="text-center pb-3 mx-auto">
+          <h1 className="text-accent lg:text-foreground text-2xl font-bold sm:text-3xl">
+            Create Your Account
+          </h1>
+        </div>
+
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(submitForm)} className="space-y-5">
+          <form onSubmit={form.handleSubmit(submitForm)} className="space-y-2">
             <InputWithLabel<TRegisterType>
               fieldTitle="Name"
               nameInSchema="name"
@@ -100,7 +106,7 @@ const SignUpForm = () => {
 
             <Button
               type="submit"
-              className="w-full hover:bg-teal-500"
+              className="w-full hover:bg-primary/90"
               variant="default"
               disabled={isPending}
             >

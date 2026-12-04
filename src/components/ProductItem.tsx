@@ -21,7 +21,10 @@ const ProductItem = ({
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
     >
-      <Link href={`/product-details/${product.id}`}>
+      <Link
+        href={`/product-details/${product.id}`}
+        aria-label={`View details for ${product.name}`}
+      >
         <Card className="group cursor-pointer overflow-hidden hover:border border-teal-400 rounded-lg hover:shadow-md transition-all duration-300 bg-card/50 py-0">
           <CardHeader className="p-0">
             <div className="relative">
@@ -30,6 +33,7 @@ const ProductItem = ({
                   fill
                   src={product.image}
                   alt={product.name}
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
@@ -53,7 +57,10 @@ const ProductItem = ({
 
             <div className="flex items-center text-primary font-medium group-hover:underline">
               Read more
-              <ArrowRight className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight
+                aria-hidden="true"
+                className="ms-2 h-4 w-4 transition-transform group-hover:translate-x-1"
+              />
             </div>
           </CardContent>
         </Card>

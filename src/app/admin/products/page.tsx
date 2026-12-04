@@ -1,6 +1,16 @@
 import AdminTable from "@/components/AdminTable";
 import prisma from "@/lib/db";
 import { getProducts } from "@/server/db/products";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Products",
+  description: "Manage store products in the Falcon Tech admin panel.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 interface ProductsPageProps {
   searchParams: Promise<{ pageNumber: string }>;
@@ -8,8 +18,10 @@ interface ProductsPageProps {
 const ProductsPage = async ({ searchParams }: ProductsPageProps) => {
   const { pageNumber } = await searchParams;
   const page = Number(pageNumber) || 1;
-  const products = await getProducts(page);
-  const count: number = await prisma.product.count();
+  const [products, count] = await Promise.all([
+    getProducts(page),
+    prisma.product.count(),
+  ]);
 
   const columns = [
     { key: "name", name: "Name" },
@@ -20,13 +32,19 @@ const ProductsPage = async ({ searchParams }: ProductsPageProps) => {
   ];
 
   return (
-    <AdminTable
-      data={products}
-      columns={columns}
-      pageNumber={pageNumber}
-      totalCount={count}
-      type="products"
-    />
+    <section aria-labelledby="products-heading">
+      <h1 id="products-heading" className="sr-only">
+        Products
+      </h1>
+
+      <AdminTable
+        data={products}
+        columns={columns}
+        pageNumber={pageNumber}
+        totalCount={count}
+        type="products"
+      />
+    </section>
   );
 };
 

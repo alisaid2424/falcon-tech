@@ -7,6 +7,7 @@ import Header from "@/components/header";
 import Footer from "@/components/Footer";
 import NextAuthSessionProvider from "@/providers/NextAuthSessionProvider";
 import ReduxProvider from "@/providers/ReduxProvider";
+import { DOMAIN } from "@/constants/enums";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -15,9 +16,27 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Falcon Tech",
+  metadataBase: new URL(DOMAIN),
+  title: {
+    default: "Falcon Tech | Programming Books & Digital Products",
+    template: "%s | Falcon Tech",
+  },
   description:
-    "Falcon tech is an innovative online platform dedicated to providing a wide range of programming books and software manuals. Designed for developers and tech enthusiasts, the platform offers a seamless and secure shopping experience, allowing you to easily purchase books and resources to enhance your skills. Start exploring today and unlock a world of knowledge for your",
+    "Falcon Tech is an online store for programming books, software manuals, and digital products for developers. Secure checkout and instant delivery.",
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: "/logo.svg",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Falcon Tech",
+    title: "Falcon Tech | Programming Books & Digital Products",
+    description:
+      "Falcon Tech is an online store for programming books, software manuals, and digital products for developers. Secure checkout and instant delivery.",
+  },
 };
 
 export default function RootLayout({

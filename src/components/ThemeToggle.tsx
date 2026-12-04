@@ -16,9 +16,9 @@ export default function ThemeToggle() {
   if (!mounted) {
     return (
       <div className="flex items-center space-x-2">
-        <Sun className="h-4 w-4" />
-        <Switch disabled />
-        <Moon className="h-4 w-4" />
+        <Sun aria-hidden="true" className="h-4 w-4" />
+        <Switch aria-label="Dark mode" disabled />
+        <Moon aria-hidden="true" className="h-4 w-4" />
       </div>
     );
   }
@@ -26,15 +26,18 @@ export default function ThemeToggle() {
   return (
     <div className="flex items-center space-x-2">
       <Sun
+        aria-hidden="true"
         className={`h-4 w-4 transition-colors ${
           theme === "light" ? "text-yellow-500" : "text-muted-foreground"
         }`}
       />
       <Switch
+        aria-label="Dark mode"
         checked={theme === "dark"}
         onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
       />
       <Moon
+        aria-hidden="true"
         className={`h-4 w-4 transition-colors ${
           theme === "dark" ? "text-yellow-500" : "text-muted-foreground"
         }`}

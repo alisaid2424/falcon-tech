@@ -51,7 +51,13 @@ const DeleteOrderButton = ({ orderId, onSuccess }: DeleteOrderButtonProps) => {
   };
 
   return (
-    <Button onClick={handleDelete} variant="destructive" size="icon">
+    <Button
+      title="Delete order"
+      aria-label="Delete order"
+      onClick={handleDelete}
+      variant="destructive"
+      size="icon"
+    >
       <Trash2 size={20} />
     </Button>
   );

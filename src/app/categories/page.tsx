@@ -1,31 +1,60 @@
+import type { Metadata } from "next";
 import ProductList from "@/components/ProductList";
 import LottieHandler from "@/lib/LottieHandler";
 import { getProductsByCategory } from "@/server/db/products";
 
+export const metadata: Metadata = {
+  title: "Categories",
+  description:
+    "Browse programming books, software manuals, and digital products by category on Falcon Tech.",
+};
+
 const CategoriesPage = async () => {
-  const categorites = await getProductsByCategory();
+  const categories = await getProductsByCategory();
+
   return (
-    <main>
-      {categorites.length ? (
-        categorites.map((category) => (
-          <section key={category.id} className="section-gap">
-            <div className="container text-center">
-              <h1 className="text-primary font-bold text-4xl capitalize italic mb-4">
-                {category.name}
-              </h1>
-              <p className="text-gray-400 text-sm capitalize mb-14 max-w-md mx-auto leading-[1.6]">
-                {category.description}
-              </p>
-              <ProductList products={category.products} />
-            </div>
-          </section>
-        ))
+    <section aria-labelledby="categories-page-heading">
+      <h1 id="categories-page-heading" className="sr-only">
+        Product Categories
+      </h1>
+
+      {categories.length ? (
+        categories.map((category) => {
+          const headingId = `category-${category.id}`;
+
+          return (
+            <section
+              key={category.id}
+              aria-labelledby={headingId}
+              className="section-gap"
+            >
+              <div className="container text-center">
+                <h2
+                  id={headingId}
+                  className="text-primary font-bold text-4xl capitalize italic mb-4"
+                >
+                  {category.name}
+                </h2>
+                {category.description && (
+                  <p className="text-muted-foreground text-sm capitalize mb-14 max-w-md mx-auto leading-[1.6]">
+                    {category.description}
+                  </p>
+                )}
+                <ProductList products={category.products} />
+              </div>
+            </section>
+          );
+        })
       ) : (
-        <div className="flex justify-center items-center text-center min-h-[calc(100vh-114px)]">
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex justify-center items-center text-center min-h-[calc(100vh-114px)]"
+        >
           <LottieHandler type="empty" message="No categories found" />
         </div>
       )}
-    </main>
+    </section>
   );
 };
 

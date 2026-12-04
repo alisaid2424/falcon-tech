@@ -29,7 +29,7 @@ function AuthButtons({ session }: Props) {
             Login
           </Button>
           <Button
-            className="!px-8 !rounded-full text-base capitalize hover:bg-teal-500"
+            className="!px-8 !rounded-full text-base capitalize hover:bg-primary/90"
             size="lg"
             onClick={() => router.push(Pages.Register)}
           >

@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
 import SignInForm from "./SignInForm";
 import Image from "next/image";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Sign In",
+  description: "Sign in to your Falcon Tech account to manage your orders.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 const SignInPage = () => {
   return (
@@ -8,34 +19,36 @@ const SignInPage = () => {
         {/* Left Side (Image + Text) */}
         <section className="relative flex items-end bg-gray-900 lg:col-span-5 lg:h-full xl:col-span-6 overflow-hidden">
           <Image
-            alt="logo"
+            alt="Developer working on a laptop"
             src="https://images.unsplash.com/photo-1617195737496-bc30194e3a19?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=870&q=80"
             className="absolute inset-0 h-full w-full object-cover opacity-80"
             width={870}
             height={580}
+            sizes="(max-width: 1024px) 100vw, 50vw"
           />
 
           <div className="hidden lg:relative lg:block lg:px-12 lg:pb-24">
-            <a className="block text-white" href="#">
-              <span className="sr-only">Home</span>
-              {/* Logo */}
-              <svg
-                className="h-8 sm:h-10"
-                viewBox="0 0 28 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                {/* (shortened for brevity) */}
-              </svg>
-            </a>
+            <Link
+              href="/"
+              aria-label="Falcon Tech home"
+              className="inline-block rounded-full bg-white p-2"
+            >
+              <Image
+                src="/logo.svg"
+                alt="Falcon Tech logo"
+                width={40}
+                height={40}
+                className="h-8 w-8 object-contain sm:h-10 sm:w-10"
+              />
+            </Link>
 
-            <h2 className=" text-2xl font-bold text-white sm:text-3xl md:text-4xl">
-              Welcome to Squid 🦑
-            </h2>
+            <p className="mt-6 text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+              Welcome to Falcon Tech
+            </p>
 
             <p className="mt-4 leading-relaxed text-white/90">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eligendi
-              nam dolorum aliquam, quibusdam aperiam voluptatum.
+              Sign in to access your orders, cart, and the digital products you
+              love.
             </p>
           </div>
         </section>

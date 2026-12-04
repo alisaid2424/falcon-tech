@@ -4,6 +4,7 @@ import LottieHandler from "@/lib/LottieHandler";
 const NotFoundPage = () => {
   return (
     <section className="element-center flex-col min-h-[calc(100vh-64px)] px-4">
+      <h1 className="sr-only">Page not found</h1>
       <div className="w-full max-w-md">
         <LottieHandler
           type="notFound"

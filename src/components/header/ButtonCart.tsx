@@ -34,14 +34,23 @@ const ButtonCart = () => {
   return (
     <>
       <button
+        type="button"
         onClick={() => setOpenCartList((prev) => !prev)}
+        aria-label={`Shopping cart${
+          quantity > 0
+            ? `, ${quantity} item${quantity === 1 ? "" : "s"}`
+            : ", empty"
+        }`}
+        aria-expanded={openCartList}
+        aria-controls="mini-cart"
         className="flex relative outline-none bg-transparent"
       >
-        <ShoppingCartIcon className="text-3xl font-bold" />
+        <ShoppingCartIcon aria-hidden="true" className="text-3xl font-bold" />
 
         {quantity > 0 && (
           <span
-            className={`absolute w-6 h-6 -right-5 -top-4 rounded-full bg-primary flex items-center justify-center text-sm text-black ${
+            aria-hidden="true"
+            className={`absolute w-6 h-6 -right-5 -top-4 rounded-full bg-primary flex items-center justify-center text-sm text-primary-foreground ${
               isAnimateCart ? "animate-pumping" : ""
             } `}
           >

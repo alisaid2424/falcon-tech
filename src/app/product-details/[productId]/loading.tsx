@@ -2,8 +2,8 @@ const SingleProductLoading = () => {
   return (
     <div className="container py-8 animate-pulse max-w-7xl mx-auto">
       <h2 className="w-56 h-10 bg-slate-200 rounded-lg"></h2>
-      <div className=" mt-10 grid grid-cols-1 sm:grid-cols-2 gap-8 justify-around">
-        <div className="w-[400px] h-[300px] bg-slate-200 rounded-lg"></div>
+      <div className=" mt-10 grid grid-cols-1 sm:grid-cols-2 gap-12 lg:gap-28 xl:gap-32">
+        <div className="h-[300px] bg-slate-200 rounded-lg" />
         <div>
           <h2 className="w-56 h-7 bg-slate-200"></h2>
           <h3 className="w-14 h-6 bg-slate-200 mt-2 "></h3>

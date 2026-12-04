@@ -24,15 +24,16 @@ const OrderItems = ({ order }: OrderItemsWithProduct) => {
                     src={item.product.image}
                     alt={item.product.name}
                     fill
+                    sizes="96px"
                     className="object-contain w-full h-full rounded-full sm:rounded-lg "
                   />
                 </div>
 
                 <div className="flex justify-between items-start w-full">
                   <div className="flex-1">
-                    <h4 className="font-semibold text-lg">
+                    <h2 className="font-semibold text-lg">
                       {item.product.name}
-                    </h4>
+                    </h2>
 
                     <div className="flex items-start justify-between sm:justify-around flex-wrap gap-2 mt-1 text-sm text-gray-600 ">
                       <div className="space-y-1">

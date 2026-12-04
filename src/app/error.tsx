@@ -12,6 +12,7 @@ interface ErrorPageProps {
 const ErrorPage = ({ error, reset }: ErrorPageProps) => {
   return (
     <div className="element-center flex-col min-h-[calc(100vh-64px)] px-4 pb-14">
+      <h1 className="sr-only">Something went wrong</h1>
       <div className="w-full max-w-xs">
         <LottieHandler type="error" message={error.message} />
 

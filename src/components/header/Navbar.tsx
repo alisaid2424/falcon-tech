@@ -6,7 +6,7 @@ import { Button } from "../ui/button";
 import { useEffect, useState } from "react";
 import { Menu, XIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
-import AuthButtons from "./auth-buttons";
+import AuthButtons from "./AuthButtons";
 import { Session } from "next-auth";
 import { UserRole } from "@prisma/client";
 import { fetchUserCart } from "@/store/cart/cartSlice";
@@ -23,22 +23,22 @@ function Navbar({ session }: NavBarProps) {
 
   const links = [
     {
-      id: crypto.randomUUID(),
+      id: "home",
       title: "Home",
       href: Routes.ROOT,
     },
     {
-      id: crypto.randomUUID(),
+      id: "categories",
       title: "Categories",
       href: Pages.CATEGORIES,
     },
     {
-      id: crypto.randomUUID(),
+      id: "about",
       title: "About",
       href: Routes.ABOUT,
     },
     {
-      id: crypto.randomUUID(),
+      id: "contact",
       title: "Contact",
       href: Routes.CONTACT,
     },
@@ -57,28 +57,36 @@ function Navbar({ session }: NavBarProps) {
   }, [session?.user.id, dispatch]);
 
   return (
-    <nav className="order-last lg:order-none">
+    <nav aria-label="Main navigation" className="order-last lg:order-none">
       <Button
+        type="button"
         variant="secondary"
         size="sm"
         className="lg:hidden"
+        aria-label="Open main menu"
+        aria-expanded={openMenu}
+        aria-controls="primary-navigation"
         onClick={() => setOpenMenu(true)}
       >
-        <Menu className="!w-6 !h-6" />
+        <Menu aria-hidden="true" className="!w-6 !h-6" />
       </Button>
       <ul
+        id="primary-navigation"
         className={`fixed lg:static ${
-          openMenu ? "top-0 z-50" : "-top-full"
+          openMenu ? "top-0 z-50" : "-top-full max-lg:invisible"
         } left-0 px-10 py-20 lg:p-0 bg-slate-200 dark:bg-background  lg:bg-transparent transition-all duration-300 h-full lg:h-auto flex-col lg:flex-row w-full lg:w-auto flex items-start lg:items-center gap-5 lg:gap-10 border-b-[2px] border-accent lg:border-b-0 lg:transition-none `}
       >
-        <Button
-          variant="secondary"
-          size="sm"
-          className="absolute top-10 right-10 lg:hidden"
-          onClick={() => setOpenMenu(false)}
-        >
-          <XIcon className="!w-6 !h-6" />
-        </Button>
+        <li className="absolute top-10 right-10 lg:hidden">
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            aria-label="Close main menu"
+            onClick={() => setOpenMenu(false)}
+          >
+            <XIcon aria-hidden="true" className="!w-6 !h-6" />
+          </Button>
+        </li>
         {links.map((link) => (
           <li
             key={link.id}
@@ -87,6 +95,7 @@ function Navbar({ session }: NavBarProps) {
             <Link
               onClick={() => setOpenMenu(false)}
               href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
               className={`hover:text-primary font-semibold hover:ps-2 lg:hover:ps-0 transition-all duration-300 ${
                 isActive(link.href) ? "text-primary" : "text-accent"
               }`}
@@ -100,6 +109,11 @@ function Navbar({ session }: NavBarProps) {
             <Link
               href={isAdmin ? Routes.ADMIN : Routes.PROFILE}
               onClick={() => setOpenMenu(false)}
+              aria-current={
+                pathname.startsWith(isAdmin ? Routes.ADMIN : Routes.PROFILE)
+                  ? "page"
+                  : undefined
+              }
               className={`${
                 pathname.startsWith(isAdmin ? Routes.ADMIN : Routes.PROFILE)
                   ? "text-primary"
@@ -111,9 +125,7 @@ function Navbar({ session }: NavBarProps) {
           </li>
         )}
         <li className="lg:hidden flex flex-col gap-4">
-          <div onClick={() => setOpenMenu(false)}>
-            <AuthButtons session={session} />
-          </div>
+          <AuthButtons session={session} />
         </li>
       </ul>
     </nav>

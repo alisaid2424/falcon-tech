@@ -31,79 +31,82 @@ const CheckoutForm = ({ amount }: CheckoutFormProps) => {
 
     if (!stripe || !elements) return;
 
-    startTransition(async()=>{
+    startTransition(async () => {
       try {
-      // Validate form
-      const { error: submitError } = await elements.submit();
-      if (submitError) {
-        console.error(submitError.message);
-        return;
-      }
+        // Validate form
+        const { error: submitError } = await elements.submit();
+        if (submitError) {
+          console.error(submitError.message);
+          return;
+        }
 
-      // Create payment intent
-      const res = await fetch(`${DOMAIN}/api/create-intent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount }),
-      });
-
-      const responseData = await res.json();
-
-      let orderRes: Order | null = null;
-
-      if (!res.ok || !responseData.clientSecret) {
-        console.error("Failed to create payment intent:", responseData.error);
-        toast({
-          variant: "destructive",
-          title: "Error",
-          description: "Payment creation failed. Try again later.",
+        // Create payment intent
+        const res = await fetch(`${DOMAIN}/api/create-intent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ amount }),
         });
 
-        return;
-      } else {
-        // create order
-        orderRes = (await createOrder()) as Order;
+        const responseData = await res.json();
 
-        if (!orderRes) return;
+        let orderRes: Order | null = null;
 
-        //send email
-        await sendEmail(orderRes);
-        toast({
-          title: "Success! 🎉",
-          description: "Payment successful and order created and send email",
-          className: "bg-green-600 text-white",
+        if (!res.ok || !responseData.clientSecret) {
+          console.error("Failed to create payment intent:", responseData.error);
+          toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Payment creation failed. Try again later.",
+          });
+
+          return;
+        } else {
+          // create order
+          orderRes = (await createOrder()) as Order;
+
+          if (!orderRes) return;
+
+          //send email
+          await sendEmail(orderRes);
+          toast({
+            title: "Success! 🎉",
+            description: "Payment successful and order created and send email",
+            className: "bg-green-600 text-white",
+          });
+        }
+
+        const clientSecret = responseData.clientSecret;
+
+        // Confirm payment
+        const result = await stripe.confirmPayment({
+          clientSecret,
+          elements,
+          confirmParams: {
+            return_url: `${DOMAIN}/payment-confirm?orderId=${orderRes.id}`,
+          },
         });
-      }
 
-      const clientSecret = responseData.clientSecret;
+        if (result.error) {
+          console.error("Payment error:", result.error.message);
+          toast({
+            variant: "destructive",
+            title: "Error",
+            description: result.error.message,
+          });
 
-      // Confirm payment
-      const result = await stripe.confirmPayment({
-        clientSecret,
-        elements,
-        confirmParams: {
-          return_url: `${DOMAIN}/payment-confirm?orderId=${orderRes.id}`,
-        },
-      });
-
-      if (result.error) {
-        console.error("Payment error:", result.error.message);
-        toast({
-          variant: "destructive",
-          title: "Error",
-          description: result.error.message,
-        });
-
-        return;
-      }
+          return;
+        }
       } catch (error) {
         toast({
           variant: "destructive",
           title: "Error",
-          description: error instanceof Error ? error.message : "Unexpected error occurred",
+          description:
+            error instanceof Error
+              ? error.message
+              : "Unexpected error occurred",
         });
-      } 
-    })
+      }
+    });
   };
 
   const createOrder = async () => {
@@ -155,7 +158,7 @@ const CheckoutForm = ({ amount }: CheckoutFormProps) => {
                 return dispatch(removeCartItem(item.id));
               }
             })
-            .filter(Boolean)
+            .filter(Boolean),
         );
 
         toast({
@@ -211,9 +214,16 @@ const CheckoutForm = ({ amount }: CheckoutFormProps) => {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full mt-5 bg-primary text-white rounded-md py-3 text-lg hover:bg-teal-500 transition-colors"
+        className="w-full mt-5 bg-primary text-primary-foreground rounded-md py-3 text-lg hover:bg-primary/90 transition-colors"
       >
-        {isPending ? <LoaderCircle className="animate-spin mx-auto" /> : "Submit"}
+        {isPending ? (
+          <>
+            <LoaderCircle aria-hidden="true" className="animate-spin mx-auto" />
+            <span className="sr-only">Processing payment</span>
+          </>
+        ) : (
+          "Pay now"
+        )}
       </button>
     </form>
   );

@@ -1,8 +1,8 @@
 import { Routes } from "@/constants/enums";
 import Link from "../link";
 import Navbar from "./Navbar";
-import AuthButtons from "./auth-buttons";
-import CartButton from "./cart-button";
+import AuthButtons from "./AuthButtons";
+import CartButton from "./ButtonCart";
 import Image from "next/image";
 import ThemeToggle from "../ThemeToggle";
 import { getServerSession } from "next-auth";
@@ -16,10 +16,10 @@ const Header = async () => {
     <WithoutNavAndFooter>
       <header className="bg-inherit shadow-sm py-2 sticky top-0 z-40">
         <div className="container flex items-center justify-between h-16 gap-6 lg:gap-10 max-w-7xl mx-auto">
-          <Link href={Routes.ROOT}>
+          <Link href={Routes.ROOT} aria-label="Falcon Tech home">
             <Image
               src="/logo.svg"
-              alt="logo"
+              alt="Falcon Tech logo"
               width={40}
               height={40}
               className="w-10 h-10 object-contain dark:bg-white dark:rounded-full dark:p-1"

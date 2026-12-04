@@ -73,9 +73,9 @@ export function SelectWithLabel<S>({
                       <SelectItem
                         key={`${nameInSchema}_${item.id}`}
                         value={item.id}
-                        className={`uppercase text-accent hover:!text-white hover:!bg-teal-500 ${
+                        className={`uppercase text-accent hover:!text-white hover:!bg-primary ${
                           isSelected
-                            ? "bg-teal-500 text-white font-semibold"
+                            ? "bg-primary text-white font-semibold"
                             : ""
                         }`}
                       >

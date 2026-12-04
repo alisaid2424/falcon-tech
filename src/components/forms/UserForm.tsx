@@ -212,7 +212,7 @@ const UserForm = ({ user }: UserFormProps) => {
             <Button
               type="submit"
               variant="default"
-              className="hover:bg-teal-500 font-bold"
+              className="hover:bg-primary/90 font-bold"
               title="Save"
               disabled={isPending}
             >

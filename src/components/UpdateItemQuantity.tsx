@@ -25,19 +25,25 @@ const UpdateItemQuantity = ({ cartId, currentQuantity, stock }: Props) => {
   return (
     <div className="flex items-center justify-center gap-3 md:gap-5">
       <button
+        type="button"
         className="btnDecrease"
         onClick={handleDecrease}
         disabled={currentQuantity <= 0}
+        aria-label="Decrease quantity"
       >
-        -
+        <span aria-hidden="true">-</span>
       </button>
-      <span className="text-sm font-medium">{currentQuantity}</span>
+      <span aria-live="polite" className="text-sm font-medium">
+        {currentQuantity}
+      </span>
       <button
+        type="button"
         className="btnIncrease"
         onClick={handleIncrease}
         disabled={currentQuantity >= stock}
+        aria-label="Increase quantity"
       >
-        +
+        <span aria-hidden="true">+</span>
       </button>
     </div>
   );

@@ -93,10 +93,10 @@ const AdminTable: FC<AdminTableProps> = ({
           {data.length > 0 ? (
             <>
               <div className="overflow-x-auto mt-5">
-                <table className="table text-center w-full min-w-[950px] text-foreground">
+                <table className="table text-center w-full min-w-[950px] rounded-xl overflow-hidden text-foreground">
                   <thead className="border-t-2 border-b-2 border-border text-lg bg-muted">
                     <tr>
-                      <th className="p-5">#</th>
+                      <th className="p-5">No.</th>
                       {columns.map((column) => (
                         <th
                           key={column.key}
@@ -172,16 +172,24 @@ const AdminTable: FC<AdminTableProps> = ({
                             {type !== "orders" ? (
                               <Link
                                 href={`/admin/${type}/${item.id}/edit`}
+                                aria-label={`Edit ${type.slice(0, -1)}`}
+                                title={`Edit ${type.slice(0, -1)}`}
                                 className="bg-primary text-primary-foreground rounded-lg p-2 hover:bg-accent-hover transition-all duration-300 inline-block"
                               >
-                                <Edit size={20} color="white" />
+                                <Edit
+                                  aria-hidden="true"
+                                  size={20}
+                                  color="white"
+                                />
                               </Link>
                             ) : (
                               <Link
                                 href={`/admin/${type}/${item.id}`}
+                                title="View order details"
+                                aria-label="View order details"
                                 className="bg-teal-500 text-white rounded-lg p-2 hover:bg-primary transition-all duration-300 inline-block"
                               >
-                                <List size={20} />
+                                <List aria-hidden="true" size={20} />
                               </Link>
                             )}
 

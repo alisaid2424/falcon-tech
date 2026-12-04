@@ -53,7 +53,13 @@ const DeleteCategoryButton = ({
   };
 
   return (
-    <Button onClick={handleDelete} variant="destructive" size="icon">
+    <Button
+      title="Delete category"
+      aria-label="Delete category"
+      onClick={handleDelete}
+      variant="destructive"
+      size="icon"
+    >
       <Trash2 size={20} />
     </Button>
   );

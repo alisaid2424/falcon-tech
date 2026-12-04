@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import Link from "./link";
 
-const BreadCrumb = () => {
+const BreadCrumb = ({ productName }: { productName: string }) => {
   const pathName = usePathname();
   return (
     <nav aria-label="Breadcrumb" className="flex">
@@ -49,7 +49,7 @@ const BreadCrumb = () => {
             href="#"
             className="flex h-10 items-center bg-white pe-4 ps-8 text-xs font-medium transition hover:text-gray-900"
           >
-            {pathName.split("/")[2]}
+            {productName}
           </a>
         </li>
       </ol>

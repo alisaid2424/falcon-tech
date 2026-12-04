@@ -43,7 +43,7 @@ const CartItems = () => {
   return (
     <>
       {!loading && items.length ? (
-        <div className="mt-8">
+        <div className="mt-10">
           <ul className="space-y-8 md:space-y-4">
             {items.map((item) => {
               return (
@@ -55,7 +55,7 @@ const CartItems = () => {
                     {item.product?.image && (
                       <Image
                         src={item.product.image}
-                        alt="img-item-cart"
+                        alt={item.product.name}
                         width={300}
                         height={300}
                         className="size-20 rounded-sm object-cover"
@@ -63,9 +63,9 @@ const CartItems = () => {
                     )}
 
                     <div>
-                      <h3 className="text-base text-foreground">
+                      <h2 className="text-base text-foreground">
                         {item.product?.name}
-                      </h3>
+                      </h2>
 
                       <dl className="mt-1 space-y-px text-xs text-muted-foreground">
                         <div>
@@ -92,24 +92,25 @@ const CartItems = () => {
 
                   <div className="flex items-center justify-end gap-5 basis-1/4">
                     <div>
-                      <dd className="inline text-sm">
+                      <span className="inline text-sm">
                         {formatCurrency(
                           Number(
                             (
                               (item.product?.price ?? 0) * item.quantity
-                            ).toFixed(2)
-                          )
+                            ).toFixed(2),
+                          ),
                         )}
-                      </dd>
+                      </span>
                     </div>
 
                     <button
+                      type="button"
                       onClick={() => dispatch(removeCartItem(item?.id))}
+                      aria-label={`Remove ${item.product?.name ?? "item"} from cart`}
                       className="text-foreground transition hover:text-red-600"
                     >
-                      <span className="sr-only">Remove item</span>
-
                       <svg
+                        aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
                         viewBox="0 0 24 24"
@@ -141,7 +142,7 @@ const CartItems = () => {
 
               <div className="flex justify-end">
                 <Button
-                  className="hover:bg-teal-500 transition-colors"
+                  className="hover:bg-primary/90 transition-colors"
                   onClick={() =>
                     router.push(`/checkout?amount=${totalPrice.toFixed(2)}`)
                   }
@@ -156,12 +157,12 @@ const CartItems = () => {
           </h2>
         </div>
       ) : (
-        <div className="flex flex-col justify-center items-center text-center min-h-[calc(100vh-114px)]">
+        <div className="flex flex-col justify-center items-center text-center min-h-[calc(100vh-140px)]">
           <LottieHandler type="empty" message="Cart is empty" />
 
           <Link
             href={Routes.ROOT}
-            className="p-2 mt-6 text-black rounded-md bg-primary block text-center"
+            className="p-2 mt-6 text-primary-foreground rounded-md bg-primary block text-center"
           >
             Go Back
           </Link>

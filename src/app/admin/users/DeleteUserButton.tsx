@@ -50,7 +50,13 @@ const DeleteUserButton = ({ userId, onSuccess }: DeleteUserButtonProps) => {
   };
 
   return (
-    <Button onClick={handleDelete} variant="destructive" size="icon">
+    <Button
+      title="Delete user"
+      aria-label="Delete user"
+      onClick={handleDelete}
+      variant="destructive"
+      size="icon"
+    >
       <Trash2 size={20} />
     </Button>
   );

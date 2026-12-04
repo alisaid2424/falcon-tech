@@ -23,9 +23,11 @@ const Checkout = () => {
   };
 
   return (
-    <Elements stripe={stripePromise} options={options}>
-      <CheckoutForm amount={amount} />
-    </Elements>
+    <section aria-label="Checkout payment">
+      <Elements stripe={stripePromise} options={options}>
+        <CheckoutForm amount={amount} />
+      </Elements>
+    </section>
   );
 };
 
