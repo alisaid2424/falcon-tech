@@ -45,8 +45,6 @@ export function SelectWithLabel<S>({
       control={form.control}
       name={nameInSchema}
       render={({ field }) => {
-        const selectedItem = data.find((item) => item.id === field.value);
-
         return (
           <FormItem>
             <FormLabel className="text-base" htmlFor={nameInSchema}>
@@ -59,9 +57,7 @@ export function SelectWithLabel<S>({
                   id={nameInSchema}
                   className={`w-full border-2 border-accent outline-none uppercase ${className}`}
                 >
-                  <SelectValue placeholder="Selected...">
-                    {selectedItem?.name}
-                  </SelectValue>
+                  <SelectValue placeholder="Selected..." />
                 </SelectTrigger>
               </FormControl>
 

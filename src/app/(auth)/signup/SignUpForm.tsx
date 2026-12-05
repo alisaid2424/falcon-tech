@@ -67,14 +67,9 @@ const SignUpForm = () => {
   };
 
   return (
-    <main className="w-full min-h-dvh flex flex-col items-center justify-center px-3 pb-10">
-      <BackButton
-        title="Go Back"
-        variant="default"
-        className="rounded-full max-sm:mb-4 mb-3"
-      />
+    <main className="w-full min-h-dvh element-center px-3 pb-8">
       <div className="w-full max-w-md space-y-3 px-6 py-3 rounded-md bg-white lg:bg-transparent text-gray-900 lg:text-accent lg:border shadow-lg">
-        <div className="text-center pb-3 mx-auto">
+        <div className="text-center pb-2 mx-auto">
           <h1 className="text-accent lg:text-foreground text-2xl font-bold sm:text-3xl">
             Create Your Account
           </h1>
@@ -103,6 +98,7 @@ const SignUpForm = () => {
               nameInSchema="confirmPassword"
               type="password"
             />
+            <div />
 
             <Button
               type="submit"
@@ -120,6 +116,12 @@ const SignUpForm = () => {
         </Form>
 
         <ContinueWithGoogle />
+
+        <BackButton
+          title="Go Back"
+          variant="default"
+          className="rounded-md w-full"
+        />
 
         <p className="element-center gap-2">
           Already have an account?

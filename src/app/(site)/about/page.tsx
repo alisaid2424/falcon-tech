@@ -58,7 +58,7 @@ const AboutPage = () => {
               can spend less time searching and more time building.
             </p>
           </div>
-          <div className="flex-none mt-6 md:mt-0">
+          <div className="flex-none lg:mt-5">
             <ul className="inline-grid gap-y-8 gap-x-14 grid-cols-2">
               {stats.map((item, idx) => (
                 <li key={idx}>

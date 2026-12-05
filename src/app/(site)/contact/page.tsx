@@ -28,7 +28,7 @@ const ContactUsPage = () => {
       </div>
 
       {/* Contact Form Section */}
-      <div className="py-5 flex-1 lg:flex lg:justify-center h-full">
+      <div className="py-10 flex-1 lg:flex lg:justify-center h-full">
         <div className="max-w-lg flex-1 mx-auto px-4 text-foreground">
           <div className="text-center lg:text-start">
             <h1

@@ -3,8 +3,6 @@ import { Roboto } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Toaster } from "@/components/ui/toaster";
-import Header from "@/components/header";
-import Footer from "@/components/Footer";
 import NextAuthSessionProvider from "@/providers/NextAuthSessionProvider";
 import ReduxProvider from "@/providers/ReduxProvider";
 import { DOMAIN } from "@/constants/enums";
@@ -55,10 +53,8 @@ export default function RootLayout({
               enableSystem
               disableTransitionOnChange
             >
-              <Header />
               <Toaster />
-              <main className="min-h-[calc(100vh-64px)]">{children}</main>
-              <Footer />
+              {children}
             </ThemeProvider>
           </ReduxProvider>
         </NextAuthSessionProvider>

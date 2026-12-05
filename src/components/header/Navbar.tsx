@@ -57,7 +57,7 @@ function Navbar({ session }: NavBarProps) {
   }, [session?.user.id, dispatch]);
 
   return (
-    <nav aria-label="Main navigation" className="order-last lg:order-none">
+    <nav aria-label="Main navigation">
       <Button
         type="button"
         variant="secondary"
@@ -74,7 +74,7 @@ function Navbar({ session }: NavBarProps) {
         id="primary-navigation"
         className={`fixed lg:static ${
           openMenu ? "top-0 z-50" : "-top-full max-lg:invisible"
-        } left-0 px-10 py-20 lg:p-0 bg-slate-200 dark:bg-background  lg:bg-transparent transition-all duration-300 h-full lg:h-auto flex-col lg:flex-row w-full lg:w-auto flex items-start lg:items-center gap-5 lg:gap-10 border-b-[2px] border-accent lg:border-b-0 lg:transition-none `}
+        } left-0 px-10 py-20 lg:p-0 bg-slate-200  lg:bg-transparent transition-all duration-300 h-full lg:h-auto flex-col lg:flex-row w-full lg:w-auto flex items-start lg:items-center gap-5 lg:gap-10 border-b-[2px] border-accent lg:border-b-0 lg:transition-none `}
       >
         <li className="absolute top-10 right-10 lg:hidden">
           <Button

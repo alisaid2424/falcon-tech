@@ -7,7 +7,6 @@ import { useTransition } from "react";
 import Image from "next/image";
 import { Edit, List } from "lucide-react";
 import { UserRole } from "@prisma/client";
-import DeleteUserButton from "@/app/admin/users/DeleteUserButton";
 import {
   CATEGORIES_PER_PAGE,
   ORDERS_PER_PAGE,
@@ -16,9 +15,10 @@ import {
 } from "@/constants/enums";
 import Pagination from "./Pagination";
 import LottieHandler from "@/lib/LottieHandler";
-import DeleteCategoryButton from "@/app/admin/categories/_components/DeleteCategoryButton";
-import DeleteProductButton from "@/app/admin/products/_components/DeleteProductButton";
-import DeleteOrderButton from "@/app/admin/orders/_components/DeleteOrderButton";
+import DeleteUserButton from "@/app/(site)/admin/users/DeleteUserButton";
+import DeleteCategoryButton from "@/app/(site)/admin/categories/_components/DeleteCategoryButton";
+import DeleteProductButton from "@/app/(site)/admin/products/_components/DeleteProductButton";
+import DeleteOrderButton from "@/app/(site)/admin/orders/_components/DeleteOrderButton";
 
 interface AdminTableProps {
   data: any[]; // eslint-disable-line @typescript-eslint/no-explicit-any
